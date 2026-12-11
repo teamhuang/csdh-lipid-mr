@@ -100,7 +100,7 @@ def target(d):
         rows=[(names[r.method],GENES.index(r.gene),r.OR,r.lo,r.hi)
               for r in d.loc[(d.cohort==cohort) & d.method.isin(methods)].itertuples()]
         handles=forest(ax,rows,'',GENES,dict(zip(colors,[-.23,0,.23])),colors,(lo,hi),[.1,.25,.5,1,2,4,10,25,50],legend=False)
-        ax.set_title(cohort,loc='left',weight='bold')
+        ax.set_title(f'{chr(65 + cohorts.index(cohort))}  {cohort}',loc='left',weight='bold')
     fig.subplots_adjust(wspace=.40,bottom=.26)
     fig.supxlabel('Odds ratio per genetically predicted 1-SD decrease in LDL-C',y=.15,fontsize=9)
     fig.legend(handles.values(),handles.keys(),loc='lower center',bbox_to_anchor=(.5,.009),ncols=3,frameon=False)
@@ -165,7 +165,7 @@ def regional_profiles():
             if i==0:
                 ax.set_title(name,fontsize=9,weight='bold')
             if j==0:
-                ax.set_ylabel(gene+'\n−log₁₀ P',fontsize=8)
+                ax.set_ylabel(f'{chr(65+i)}  {gene}\n−log₁₀ P',fontsize=8)
             if i==3:
                 ax.set_xlabel('Position in GRCh37, Mb',fontsize=8)
     save(fig,'Figure_S3_regional_profiles_v18')
